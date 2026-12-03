@@ -73,3 +73,7 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# The installer package ships the CI-built XORWIRE.unitypackage
+!/Installer/XORWIRE.unitypackage
+!/Installer/XORWIRE.unitypackage.meta

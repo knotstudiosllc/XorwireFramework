@@ -1,0 +1,6 @@
+{
+    "name": "XORWIRE.Bootstrap",
+    "references": [],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false
+}

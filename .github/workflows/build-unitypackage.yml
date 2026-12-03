@@ -1,0 +1,48 @@
+name: Build XORWIRE.unitypackage
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Assets/Main/XORWIRE/**"
+      - ".github/scripts/build_unitypackage.py"
+      - ".github/workflows/build-unitypackage.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-unitypackage
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build package
+        run: |
+          python3 .github/scripts/build_unitypackage.py Assets/Main/XORWIRE Installer/XORWIRE.unitypackage
+          python3 -c "import json; print(json.load(open('Assets/Main/XORWIRE/package.json'))['version'], end='')" > Installer/XORWIRE.version
+
+      - name: Commit into Installer/
+        run: |
+          git add -f Installer/XORWIRE.unitypackage Installer/XORWIRE.version
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build XORWIRE $(cat Installer/XORWIRE.version) unitypackage"
+          git push
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="v$(cat Installer/XORWIRE.version)"
+          if gh release view "$v" >/dev/null 2>&1; then
+            gh release upload "$v" Installer/XORWIRE.unitypackage --clobber
+          else
+            gh release create "$v" Installer/XORWIRE.unitypackage --title "XORWIRE $v" --notes "Built from $GITHUB_SHA"
+          fi
