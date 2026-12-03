@@ -1,0 +1,6 @@
+{
+    "name": "XORWIRE.Editor",
+    "references": ["XORWIRE", "KnotStudios"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

@@ -1,0 +1,8 @@
+{
+  "name": "com.xorwire.framework",
+  "version": "1.0.0",
+  "displayName": "XORWIRE",
+  "description": "XORWIRE Framework",
+  "unity": "6000.6",
+  "dependencies": {}
+}

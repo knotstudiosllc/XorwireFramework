@@ -1,0 +1,6 @@
+{
+    "name": "XORWIRE.Installer",
+    "references": [],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false
+}

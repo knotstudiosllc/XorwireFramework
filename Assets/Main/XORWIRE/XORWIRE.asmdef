@@ -1,0 +1,26 @@
+{
+    "name": "XORWIRE",
+    "rootNamespace": "Xorwire",
+    "references": [
+        "KnotStudios",
+        "Fusion.Unity",
+        "Photon.Realtime",
+        "UniTask",
+        "BrainCloud",
+        "Oculus.Platform",
+        "Unity.Addressables",
+        "Unity.ResourceManager",
+        "Unity.TextMeshPro",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
